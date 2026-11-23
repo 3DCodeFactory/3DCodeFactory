@@ -1,0 +1,10 @@
+Save all final deliverables and required local assets for this task.
+
+  
+- Fully Offline Reproducibility: The final artifact must run completely offline without relying on CDNs, remote fonts, remote textures, remote 3D models, or online APIs. You may use pre-installed local dependencies and assets provided by the runtime environment.
+  
+- Editable 3D Geometry & Scene Construction: Construct an editable 3D object or scene with appropriate camera framing, lighting, and PBR materials. All requested functions or state configurations must produce real, observable changes in the 3D scene rather than empty placeholders.
+  
+- Multi-Turn Render Inspection & Self-Correction: Actively execute Python modeling scripts, render views via Blender, and visually inspect the rendered images across turns to diagnose and fix script errors, missing parts, mesh interpenetration, floating geometry, or visual artifacts.
+  
+- Standard Deliverables ($P_T$): Deliver scene.blend, reproducible Python modeling scripts, local dependency assets, README.md, and the final rendered preview final.png. After saving, reopen scene.blend to verify rendering from the delivered file.

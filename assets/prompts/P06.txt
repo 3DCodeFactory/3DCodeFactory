@@ -1,0 +1,38 @@
+Evaluate the intrinsic 3D modeling difficulty of the task BEFORE any code or artifact is generated, using ONLY the final task requirements and the supplied reference image $I$. Return ONLY one JSON object. Assign an integer score from 1 to 5 to both content_complexity (modeling workload & spatial coordination) and geometry_complexity (shape construction intricacy), each with a concise evidence-based reason.
+
+I. Content Complexity (content_complexity, 1--5)
+Measures object count, diversity, and the spatial coordination required to assemble them (single assets or local sets are typically 1--2; full spatial scenes start at 3):
+
+  
+- 1: A single object or a simple arrangement of a few objects with minimal spatial coordination.
+  
+- 2: A local object assembly with more diverse parts or specific local fitting/containment/nesting constraints.
+  
+- 3: A complete spatial scene with distinct functional furnishings/zones requiring cross-scene coordination of placement, clearances, and circulation.
+  
+- 4: A rich multi-zone scene with numerous spatial fitting, occlusion, and connectivity constraints across regions.
+  
+- 5: A large-scale, densely populated environment where complex containment, interlocking, and narrow-clearance constraints span the entire scene globally.
+
+
+II. Geometric Complexity (geometry_complexity, 1--5)
+Measures the shape construction and geometric detail required to satisfy the task:
+
+  
+- 1: Basic primitive assembly with simple local operations such as bending, holes, or bevels.
+  
+- 2: Localized specialized shape construction or precision mechanisms (e.g., irregular curves, dense sub-parts, or layered assemblies concentrated in specific regions).
+  
+- 3: Widespread precision geometric modeling across the entire artifact, without requiring advanced organic/freeform surfaces.
+  
+- 4: The primary subject requires advanced complex geometry (natural, irregular, interwoven, or multi-layered fine structures coordinated with global form).
+  
+- 5: Both primary and secondary subjects require advanced complex geometry throughout the entire artifact.
+
+
+III. Output Schema
+
+{
+  "content_complexity": {"score": 3, "reason": "Concrete content count and spatial organization constraints supporting this tier."},
+  "geometry_complexity": {"score": 4, "reason": "Concrete shape construction demands, distribution, and basis for this tier."}
+}

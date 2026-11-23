@@ -1,0 +1,200 @@
+{
+  "id": "paper_hall",
+  "backend": "threejs",
+  "reference": "reference.jpg",
+  "requirements": {
+    "title": "Baroque Hall of Mirrors",
+    "context_C": {
+      "application_scenario": "For architectural heritage restoration and digital-twin inspection, use reference image $I$ as a visual anchor to build an offline-executable interactive 3D Baroque Hall of Mirrors scene in Three.js, delivering a self-contained index.html, modular JavaScript source code, local PBR texture assets, README.md, and the main camera render final.png ($1536 x  1024$).",
+      "target_environment": "threejs",
+      "requirement_style": "professional",
+      "reference_mode": "faithful_reconstruction",
+      "deliverables": [
+        "index.html",
+        "source_scripts",
+        "README.md",
+        "final.png"
+      ]
+    },
+    "specification_S": {
+      "core_subjects_and_parts": "(i) Spatial Scale & Bay Layout: Construct the gallery within an $18.0 x  8.2 x  7.8\\,m$ one-point perspective longitudinal volume divided into 5 standard bays topped by a painted barrel-vaulted ceiling, terminating in a semicircular archway, end window, and classical statue; (ii) Core Architectural Elements & Furnishings: Suspend 6 multi-tiered crystal chandeliers along the central axis and arrange 12 symmetrical Corinthian fluted marble pilasters (with gilded capitals and dentil cornices) along both side walls; place tall arched French windows with floor-length sheer white curtains along the left wall, paired with arched gilded mirror niches, carved console tables, blue-and-white porcelain vases, and a right-wall marble fireplace with candelabrum sconces; (iii) Materials & 3D Mesh Instantiation: Differentiate high-reflectance gilded moldings ($metalness=1.0,\\; roughness=0.18$), polished parquet/inlaid marble flooring, sheer curtains, and painted vault frescoes; chandelier crystal strands, capitals, console tables, and vases must be constructed as independent true 3D meshes rather than 2D textures or billboards.",
+      "spatial_and_dimensional_params": "See the explicit dimensions in core_subjects_and_parts.\nArchitecture, gilded trim, furniture, and lighting are organized into independent 3D meshes.\nMatches the $18.0 x  8.2 x  7.8\\,m$ gallery proportions with all console tables, pilasters, and curtains grounded within $<0.02\\,m$ tolerance.\nScene graph explicitly contains 6 crystal chandelier assemblies, 12 Corinthian pilasters, and paired mirror niches and console tables.\nAll 23 textures and scripts run offline with zero console errors at $24\\,mm$ focal length, $1.65\\,m$ eye height, and $1536 x  1024$ resolution.",
+      "geometry_instantiation_constraint": "True editable 3D mesh geometry; no flat substitutes.",
+      "scope_exclusions": [],
+      "design_assumptions": [],
+      "source_conflicts": []
+    },
+    "functions_F": [
+      {
+        "id": "F01",
+        "name": "Solar elevation and starburst bloom",
+        "trigger_control": "solar elevation and bloom sliders",
+        "target_component": "sunlight shafts, floor patches and window glare",
+        "expected_transition": "Update solar elevation, light bands and starburst intensity; reset restores state."
+      },
+      {
+        "id": "F02",
+        "name": "Inspection tour",
+        "trigger_control": "three preset view buttons",
+        "target_component": "camera",
+        "expected_transition": "Smoothly transition between central panorama, chandelier close-up and mirror niche close-up; support free orbit."
+      },
+      {
+        "id": "F03",
+        "name": "Arched mirror doors",
+        "trigger_control": "door click/toggle",
+        "target_component": "arched mirror door leaves",
+        "expected_transition": "Swing around hinge axes, update reflections, and restore without interpenetration."
+      }
+    ],
+    "task_prompt": "For architectural heritage restoration and digital-twin inspection, use reference image $I$ as a visual anchor to build an offline-executable interactive 3D Baroque Hall of Mirrors scene in Three.js, delivering a self-contained index.html, modular JavaScript source code, local PBR texture assets, README.md, and the main camera render final.png ($1536 x  1024$).\n\n(i) Spatial Scale & Bay Layout: Construct the gallery within an $18.0 x  8.2 x  7.8\\,m$ one-point perspective longitudinal volume divided into 5 standard bays topped by a painted barrel-vaulted ceiling, terminating in a semicircular archway, end window, and classical statue; (ii) Core Architectural Elements & Furnishings: Suspend 6 multi-tiered crystal chandeliers along the central axis and arrange 12 symmetrical Corinthian fluted marble pilasters (with gilded capitals and dentil cornices) along both side walls; place tall arched French windows with floor-length sheer white curtains along the left wall, paired with arched gilded mirror niches, carved console tables, blue-and-white porcelain vases, and a right-wall marble fireplace with candelabrum sconces; (iii) Materials & 3D Mesh Instantiation: Differentiate high-reflectance gilded moldings ($metalness=1.0,\\; roughness=0.18$), polished parquet/inlaid marble flooring, sheer curtains, and painted vault frescoes; chandelier crystal strands, capitals, console tables, and vases must be constructed as independent true 3D meshes rather than 2D textures or billboards.\n\n$F_1$ (Solar Elevation & Starburst Bloom Control): Provide sliders for solar elevation angle and starburst bloom intensity that dynamically update the slanted sunlight shafts, floor light patches, and window glare; $F_2$ (Multi-Viewpoint Inspection Tour): Provide smooth camera transitions between \"Central Axis Panorama\", \"Crystal Chandelier Close-Up\", and \"Gilded Mirror Niche & Console Close-Up\" plus free orbit navigation; $F_3$ (Arched Mirror Door Articulation): Support clicking/toggling the arched mirror door leaves to swing open/closed around their hinge axes while updating mirror reflections.\n\nExplicit engineering constraints (transcribed from the paper specification rubric):\nArchitecture, gilded trim, furniture, and lighting are organized into independent 3D meshes.\nMatches the $18.0 x  8.2 x  7.8\\,m$ gallery proportions with all console tables, pilasters, and curtains grounded within $<0.02\\,m$ tolerance.\nScene graph explicitly contains 6 crystal chandelier assemblies, 12 Corinthian pilasters, and paired mirror niches and console tables.\nAll 23 textures and scripts run offline with zero console errors at $24\\,mm$ focal length, $1.65\\,m$ eye height, and $1536 x  1024$ resolution."
+  },
+  "rubrics": {
+    "visual_rubrics_R_vis": [
+      {
+        "id": "V01",
+        "criterion": "Five-Bay Barrel-Vaulted Gallery & One-Point Perspective",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Gallery volume missing or perspective severely mismatched;",
+          "0.5": "Basic corridor present, but bay rhythm, barrel-vault coffer divisions, or end archway statue are incomplete;",
+          "1": "Faithfully reconstructs the five-bay barrel-vaulted gallery, left-window/right-mirror symmetry, and terminal archway statue aligned with $I$."
+        }
+      },
+      {
+        "id": "V02",
+        "criterion": "Central Row of 6 Multi-Tier Crystal Chandeliers & Vault Frescoes",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Chandeliers missing or reduced to simple glowing spheres;",
+          "0.5": "Fewer than 6 chandeliers or missing curved arms, crystal drops, or vault fresco frames;",
+          "1": "Clearly arranges 6 gilded multi-arm crystal chandeliers along the central axis beneath distinct painted vault panels and gilded ribs."
+        }
+      },
+      {
+        "id": "V03",
+        "criterion": "Left Arched Windows with Sheer Curtains & Right Gilded Mirror Niches",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Side-wall architectural elevations missing;",
+          "0.5": "Window openings and pilasters present, but missing floor-length sheer curtains, 12 Corinthian capitals, or console tables with porcelain vases;",
+          "1": "Complete left arched windows with sheer curtains, 12 Corinthian pilasters, gilded mirror niches, carved console tables, vases, and right-wall fireplace without interpenetration."
+        }
+      },
+      {
+        "id": "V04",
+        "criterion": "Gilded Moldings & Polished Inlaid Marble Floor Reflections",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Flat uniform materials without reflections;",
+          "0.5": "Basic color separation present, but floor lacks circular geometric inlay patterns or clear specular reflections;",
+          "1": "Crisp contrast between ivory walls, specular gilded trim ($M=1.0, R=0.18$), and polished circular-inlaid marble floor reflecting the window light bands."
+        }
+      },
+      {
+        "id": "V05",
+        "criterion": "Slanted Left-Window Sunlight Shafts & Starburst Atmosphere",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Flat ambient lighting or severe over/under-exposure;",
+          "0.5": "Directional light present, but missing cross-gallery rectangular floor light patches or window starburst glare;",
+          "1": "Strong sunlight slants through the left arched windows, casting crisp window-grid light bands across the floor with warm starburst bloom matching $I$."
+        }
+      }
+    ],
+    "specification_rubrics_R_spec": [
+      {
+        "id": "S01",
+        "criterion": "True 3D Mesh Instantiation & Component Hierarchy",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Relies on 2D textures/billboards or $<500$ meshes;",
+          "0.5": "Main hall is 3D but chandeliers, pilasters, or furniture are merged into coarse blocks;",
+          "1": "Architecture, gilded trim, furniture, and lighting are organized into independent 3D meshes."
+        },
+        "verification_method": "scene_inspection"
+      },
+      {
+        "id": "S02",
+        "criterion": "Gallery Bounding-Box Proportions & Floor Grounding",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Distorted spatial scale or floating/sunken furnishings;",
+          "0.5": "Rough proportions hold but span deviates by $>25%$;",
+          "1": "Matches the $18.0 x  8.2 x  7.8\\,m$ gallery proportions with all console tables, pilasters, and curtains grounded within $<0.02\\,m$ tolerance."
+        },
+        "verification_method": "scene_inspection"
+      },
+      {
+        "id": "S03",
+        "criterion": "Repeated Architectural Component Counts & Symmetry",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Chandeliers and pilasters largely missing;",
+          "0.5": "Partial instances present but counts mismatch;",
+          "1": "Scene graph explicitly contains 6 crystal chandelier assemblies, 12 Corinthian pilasters, and paired mirror niches and console tables."
+        },
+        "verification_method": "scene_inspection"
+      },
+      {
+        "id": "S04",
+        "criterion": "Camera Framing & Fully Offline Self-Contained Delivery",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Fails to load offline or depends on external CDNs;",
+          "0.5": "Loads offline but camera parameters deviate;",
+          "1": "All 23 textures and scripts run offline with zero console errors at $24\\,mm$ focal length, $1.65\\,m$ eye height, and $1536 x  1024$ resolution."
+        },
+        "verification_method": "scene_inspection"
+      }
+    ],
+    "functional_rubrics_R_func": [
+      {
+        "id": "F01",
+        "criterion": "Solar Elevation & Starburst Bloom Slider Linkage",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Controls unresponsive;",
+          "0.5": "Only global brightness changes without floor light-band or starburst linkage;",
+          "1": "Dragging the sliders smoothly updates solar elevation, slanted floor light bands, and starburst intensity (views d$\\to$f), restoring cleanly on reset."
+        },
+        "trigger_action": "solar elevation and bloom sliders",
+        "expected_response": "Update solar elevation, light bands and starburst intensity; reset restores state."
+      },
+      {
+        "id": "F02",
+        "criterion": "Preset Inspection Camera Switching",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Camera buttons unresponsive;",
+          "0.5": "Viewpoint switches but clips into walls;",
+          "1": "Smoothly transitions between Central Axis Panorama, Chandelier Close-Up, and Mirror Niche Close-Up with centered framing and one-click reset."
+        },
+        "trigger_action": "three preset view buttons",
+        "expected_response": "Smoothly transition between central panorama, chandelier close-up and mirror niche close-up; support free orbit."
+      },
+      {
+        "id": "F03",
+        "criterion": "Arched Mirror Door Leaf Articulation",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Mirror doors do not move;",
+          "0.5": "Doors move with wrong pivot axis causing interpenetration;",
+          "1": "Toggling the control smoothly swings the arched mirror doors around their hinge axes without interpenetration and restores cleanly."
+        },
+        "trigger_action": "door click/toggle",
+        "expected_response": "Swing around hinge axes, update reflections, and restore without interpenetration."
+      }
+    ]
+  },
+  "difficulty": {
+    "geometry_complexity": {
+      "score": 4,
+      "reason": "Multi-bay vaulted gallery with repeated Corinthian pilasters, crystal chandeliers, and carved console tables."
+    }
+  },
+  "provenance": {
+    "source": "Paper appendix",
+    "image_sha256": "5002251e63788dae72d0778069714f2c4659db0854a90c2e89b1d92690682869"
+  }
+}

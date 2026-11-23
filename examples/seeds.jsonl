@@ -1,0 +1,2 @@
+{"id":"mechanical-clock-demo","text":"An antique brass astronomical desk clock with exposed gears, a dark wooden base, and an enamel moon-phase dial.","backend":"blender","routing_preferences":{"requirement_style":"professional","reference_mode":"faithful_reconstruction"}}
+{"id":"botanical-observatory-demo","text":"A small botanical observatory with curved glass roof panels, a central telescope, specimen tables, and a sliding roof section.","backend":"threejs","routing_preferences":{"requirement_style":"ordinary","reference_mode":"grounded_extension"}}

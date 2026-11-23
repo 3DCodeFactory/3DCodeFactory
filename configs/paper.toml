@@ -1,0 +1,77 @@
+schema_version = 1
+assets = "../assets"
+policy_label = "paper-defaults"
+
+[models.synthesis]
+base_url = ""
+model = "gpt-5.6-terra"
+api_key_env = "SYNTHESIS_API_KEY"
+temperature = 1.0
+top_p = 1.0
+max_tokens = 16384
+timeout_seconds = 300
+
+[models.image]
+base_url = ""
+model = "gpt-image-2.5-sunburst"
+api_key_env = "IMAGE_API_KEY"
+timeout_seconds = 600
+
+[models.solver]
+base_url = ""
+model = "DeepSeek-V4.1-Flash-1017"
+api_key_env = "SOLVER_API_KEY"
+temperature = 1.0
+top_p = 1.0
+max_tokens = 128000
+timeout_seconds = 600
+
+[models.judge]
+base_url = ""
+model = "gpt-5.6-terra"
+api_key_env = "JUDGE_API_KEY"
+temperature = 1.0
+top_p = 1.0
+max_tokens = 16384
+timeout_seconds = 300
+
+[synthesis]
+image_candidates = 3
+audit_revisions = 2
+image_size = "1536x1024"
+image_quality = "max"
+fewshot_count = 1
+blender_static_only = true
+
+[sampling]
+max_rollouts = 6
+qualifying_required = 2
+dimension_floor = 0.5
+mean_floor = 0.6
+geometry_offsets = [0.0, 0.006, 0.022, 0.052, 0.060]
+clip_visual = true
+
+[runtime]
+backend = "command"
+scaffold = "claude-code"
+claude_code_version = "2.1.251"
+context_window = 1000000
+compact_window = 393216
+blender_mcp_command = "/usr/local/bin/bw-blender-mcp"
+threejs_tools_doc = "/opt/code3d/TOOLS.md"
+timeout_seconds = 7200
+agent_max_turns = 100
+tool_timeout_seconds = 300
+tool_output_chars = 40000
+max_image_bytes = 20000000
+network = "bridge"
+
+[runtime.commands]
+
+[runtime.docker_images]
+
+[execution]
+concurrency = 1
+request_retries = 0
+retry_backoff_seconds = 2
+routing_namespace = "code3dfactory"

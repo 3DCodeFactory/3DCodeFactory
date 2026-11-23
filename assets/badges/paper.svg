@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="194" height="22" role="img" aria-label="Paper: Technical Report PDF">
+  <title>Paper: Technical Report PDF</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+    <stop offset="1" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="194" height="22" rx="4" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="54" height="22" fill="#1F2927"/>
+    <rect x="54" width="140" height="22" fill="#B31B1B"/>
+    <rect width="194" height="22" fill="url(#s)"/>
+  </g>
+  <g transform="translate(6, 4)" fill="none" stroke="#FFD6D6" stroke-width="1.4"><path d="M3 1.5h5.5L11.5 4.5v8H3z"/><path d="M8.5 1.5v3h3"/><line x1="5" y1="7.5" x2="9.5" y2="7.5"/><line x1="5" y1="10" x2="9.5" y2="10"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="600">
+    <text x="34.0" y="15" fill="#ffffff">Paper</text>
+    <text x="124.0" y="15" fill="#ffffff">Technical Report PDF</text>
+  </g>
+</svg>

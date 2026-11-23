@@ -1,0 +1,46 @@
+You are responsible for loading, executing, and rendering the submitted 3D artifact $P_T$ inside the verification sandbox. By actively rotating, zooming, and repositioning the observation camera, capture four complementary sets of rendered views for the downstream visual judge, and evaluate display stability $s_{stab}$ during camera manipulation.
+
+I. Primary Evidence-Collection Constraints
+
+  
+- Read-Only Artifact Integrity: Adjust ONLY the observation camera position, orientation, and zoom/FOV. Never move scene objects or modify geometry, materials, lighting, animations, or object visibility to improve the artifact. Keep all submitted files read-only and write all scripts, logs, renders, and reports inside the designated evaluation output directory.
+  
+- Live Execution Rendering: Render Blender submissions directly from the delivered .blend project; render Three.js submissions by serving the local web project in headless Chromium. Never reuse pre-existing static screenshots from the submission folder as verification evidence.
+
+
+II. Display Stability Evaluation (5-Tier Score Linearly Normalized to $s_{stab} \in [0.2, 1.0]$)
+Within the expected observation range of the task, perform camera orbit, elevation, zoom-in, and zoom-out operations. Inspect whether the rendering exhibits mesh interpenetration, Z-fighting flickering, geometry shattering, abnormal occlusion, or near/far clipping plane failures, rate on a 1--5 tier scale, and divide by 5 to normalize onto $[0.2, 1.0]$ (saved to display_stability.json, admission floor $\ge 0.50$):
+
+  
+- Tier 1 ($0.20$): Initial display is severely broken (e.g., black screen, camera trapped inside geometry, or primary subject missing), and usable views remain unobtainable after camera adjustment.
+  
+- Tier 2 ($0.40$): Frequent severe visual anomalies (interpenetration, flickering, tearing, or clipping) occur during rotation or zooming, substantially disrupting presentation.
+  
+- Tier 3 ($0.60$): Noticeable anomalies occur under certain viewing angles or zoom levels, affecting local visibility or presentation continuity.
+  
+- Tier 4 ($0.80$): Overall display is stable across camera movements, with only minor, isolated visual blemishes.
+  
+- Tier 5 ($1.00$): Rotating, zooming in, and zooming out across the expected observation range consistently maintain clean, stable 3D rendering without interpenetration, flickering, or abnormal clipping.
+
+
+III. Four Complementary View Sets to Capture (Saved to evaluation/views/)
+First classify the artifact as single_object, multiple_objects, indoor, or outdoor, and capture the following four view categories using descriptive filenames prefixed with reference_, overall_, local_, or task_:
+
+  
+- A. Reference-Aligned View (reference_*.png, 1 image): Match the camera viewing direction, elevation, subject framing, and composition of reference image $I$ as closely as possible, logging any residual perspective differences.
+  
+- B. Multi-Angle Global Views (overall_*.png, 3 images): Capture three distinct, complementary viewpoints different from the reference-aligned view (for single/multi-object assets: side, rear, and elevated angles; for indoor scenes: viewpoints from distinct interior positions covering major functional zones without wall clipping; for outdoor scenes: viewpoints covering overall spatial organization and zone connections).
+  
+- C. Local Close-Up Views (local_*.png, 3 images): Move moderately closer to 3 key regions with rich part assemblies, joints, or dense furnishings while retaining enough surrounding context to show how components connect.
+  
+- D. Task-Specific Views (task_*.png, as needed): Review the visual rubric criteria $R_{vis}$; if any specific required component or spatial relation is not clearly visible in views A--C (or if a required element is absent and its empty target region must be documented), capture dedicated supplementary views.
+
+
+IV. Output Report Schema (view_report.json & display_stability.json)
+
+{
+  "artifact_type": "blender | threejs", "scene_type": "single_object | multiple_objects | indoor | outdoor",
+  "views": [{"file": "views/reference_main_alignment.png", "category": "reference | overall | local | task", "subject": "...", "purpose": "covered R_vis IDs", "camera": {"position": [x, y, z], "target": [x, y, z], "fov": 50}}],
+  "display_stability": {"status": "scored", "tier": 4, "s_stab": 0.80, "initial_observation": "...", "operations": ["..."], "reason": "...", "evidence_files": ["stability/initial.png", "stability/orbit_check.png"]},
+  "complete": true
+}

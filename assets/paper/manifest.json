@@ -1,0 +1,67 @@
+{
+  "prompts": {
+    "P01": {
+      "title": "Corpus Cleaning, 10-Domain 56-Leaf Taxonomy Mapping, and Downstream Pre-Tagging Agent",
+      "source": "Paper appendix: P01",
+      "sha256": "7ee64d0afc82514049c9e1f97ae4fb4b8599b0fad6c2babe9319a46887b90ba2"
+    },
+    "P02": {
+      "title": "Visual Reference $I$ Generation Agent (Form Analysis, Style Decision & Image Model Invocation)",
+      "source": "Paper appendix: P02",
+      "sha256": "4ebdc1f8415b5f0aa29a5e90ff4565c55675a54954f21e030162215f25bcd2dd"
+    },
+    "P03": {
+      "title": "Candidate 3D Reference Image $I$ Multimodal Quality Screening Agent",
+      "source": "Paper appendix: P03",
+      "sha256": "182420d5d0dc80d79be08e969b86d1b2674fba9c1c8ed0e85a9957e1bf170ed9"
+    },
+    "P04": {
+      "title": "Reference-Guided Structured 3D Requirement $(C, S, F)$ Synthesis Agent",
+      "source": "Paper appendix: P04",
+      "sha256": "002ddd0ecd7a32d5d205b61104ca0b8e8d21d2d68e307a7a37f2b129d68629c4"
+    },
+    "P05": {
+      "title": "Multi-Dimensional Rubric Authoring Agent $R = (R_{vis}, R_{spec}, R_{func})$ (Elastic Quotas & Tiered Anchors)",
+      "source": "Paper appendix: P05",
+      "sha256": "5d382975ec059cff6307cf5cb2a65aa2dfe000448dcf6f9d77a36ee09d8972b3"
+    },
+    "P06": {
+      "title": "Prior Task Difficulty Estimation Agent (Content & Geometric Complexity)",
+      "source": "Paper appendix: P06",
+      "sha256": "ef301419b41fb775e738c0ae43e4a93820bf63b2a354cd43953b25ad2a6b9281"
+    },
+    "P07": {
+      "title": "Task Package $(x, R)$ Completeness & Cross-Modal Consistency Audit Agent",
+      "source": "Paper appendix: P07",
+      "sha256": "53cd55e14accd5e3c1af091f805aab04faf8acbc52b71c6d8618505cd28922d4"
+    },
+    "P08-A": {
+      "title": "Blender Execution Environment ($E_{Blender}$) Coding Agent Contract",
+      "source": "Paper appendix: P08-A",
+      "sha256": "d9b277ac8d16451d458c94535712ad85ef8f1c26b496a2151fd01287150507ca"
+    },
+    "P08-B": {
+      "title": "Three.js Execution Environment ($E_{Three.js}$) Coding Agent Contract",
+      "source": "Paper appendix: P08-B",
+      "sha256": "142ff98b342f594eb4431b4f40572d825c37a990368fc840fbf2e69eeeca80e9"
+    },
+    "P09": {
+      "title": "Visual Evidence-Collection Agent (Four Complementary View Sets + Display Stability $s_{stab}$)",
+      "source": "Paper appendix: P09",
+      "sha256": "f5eb8dfd78d4c633df2d5799ce9baced725794b5cd992cd26f333f552ebbc117"
+    },
+    "P10": {
+      "title": "Multimodal Visual Judge (Computing Visual Rubric Score $s_{vis}$ & Overall Aesthetics $s_{aes}$)",
+      "source": "Paper appendix: P10",
+      "sha256": "876283b17a3f72e62aa5fbab55c2fe762d3fad56e92e2ed55dc2984117f8ea55"
+    },
+    "P11": {
+      "title": "Execution-Based Specification & Function Verification Agent (Computing $s_{spec}$ & $s_{func}$)",
+      "source": "Paper appendix: P11",
+      "sha256": "7b188097192c7f24aeee79172ba56433a8a1e384de11aa032b1422a1289ddc5b"
+    }
+  },
+  "authority": "Paper appendix: agent prompt templates",
+  "taxonomy_ids": "56 leaves enumerated in paper taxonomy order; final leaf D10L03.",
+  "paper_pdf": "assets/paper/3DCodeFactory.pdf"
+}

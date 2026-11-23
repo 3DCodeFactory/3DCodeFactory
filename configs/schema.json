@@ -1,0 +1,351 @@
+{
+  "$defs": {
+    "Execution": {
+      "additionalProperties": false,
+      "properties": {
+        "concurrency": {
+          "default": 1,
+          "maximum": 128,
+          "minimum": 1,
+          "title": "Concurrency",
+          "type": "integer"
+        },
+        "request_retries": {
+          "default": 0,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Request Retries",
+          "type": "integer"
+        },
+        "retry_backoff_seconds": {
+          "default": 2,
+          "maximum": 60,
+          "minimum": 0,
+          "title": "Retry Backoff Seconds",
+          "type": "number"
+        },
+        "routing_namespace": {
+          "default": "code3dfactory",
+          "title": "Routing Namespace",
+          "type": "string"
+        }
+      },
+      "title": "Execution",
+      "type": "object"
+    },
+    "Model": {
+      "additionalProperties": false,
+      "properties": {
+        "base_url": {
+          "default": "",
+          "title": "Base Url",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "api_key_env": {
+          "title": "Api Key Env",
+          "type": "string"
+        },
+        "api_key_file_env": {
+          "default": "",
+          "title": "Api Key File Env",
+          "type": "string"
+        },
+        "temperature": {
+          "default": 1.0,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "top_p": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Top P",
+          "type": "number"
+        },
+        "max_tokens": {
+          "default": 16384,
+          "exclusiveMinimum": 0,
+          "title": "Max Tokens",
+          "type": "integer"
+        },
+        "timeout_seconds": {
+          "default": 300,
+          "exclusiveMinimum": 0,
+          "title": "Timeout Seconds",
+          "type": "number"
+        },
+        "routing_headers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Routing Headers",
+          "type": "array"
+        },
+        "extra_body": {
+          "additionalProperties": true,
+          "title": "Extra Body",
+          "type": "object"
+        }
+      },
+      "required": [
+        "model",
+        "api_key_env"
+      ],
+      "title": "Model",
+      "type": "object"
+    },
+    "Runtime": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "default": "command",
+          "enum": [
+            "command",
+            "docker"
+          ],
+          "title": "Backend",
+          "type": "string"
+        },
+        "scaffold": {
+          "default": "claude-code",
+          "enum": [
+            "claude-code",
+            "openai-tools"
+          ],
+          "title": "Scaffold",
+          "type": "string"
+        },
+        "claude_code_version": {
+          "default": "2.1.251",
+          "title": "Claude Code Version",
+          "type": "string"
+        },
+        "context_window": {
+          "default": 1000000,
+          "minimum": 32768,
+          "title": "Context Window",
+          "type": "integer"
+        },
+        "compact_window": {
+          "default": 393216,
+          "minimum": 16384,
+          "title": "Compact Window",
+          "type": "integer"
+        },
+        "blender_mcp_command": {
+          "default": "/usr/local/bin/bw-blender-mcp",
+          "title": "Blender Mcp Command",
+          "type": "string"
+        },
+        "threejs_tools_doc": {
+          "default": "/opt/code3d/TOOLS.md",
+          "title": "Threejs Tools Doc",
+          "type": "string"
+        },
+        "commands": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Commands",
+          "type": "object"
+        },
+        "timeout_seconds": {
+          "default": 7200,
+          "exclusiveMinimum": 0,
+          "title": "Timeout Seconds",
+          "type": "number"
+        },
+        "docker_images": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Docker Images",
+          "type": "object"
+        },
+        "agent_max_turns": {
+          "default": 100,
+          "minimum": 1,
+          "title": "Agent Max Turns",
+          "type": "integer"
+        },
+        "tool_timeout_seconds": {
+          "default": 300,
+          "minimum": 1,
+          "title": "Tool Timeout Seconds",
+          "type": "integer"
+        },
+        "tool_output_chars": {
+          "default": 40000,
+          "minimum": 1000,
+          "title": "Tool Output Chars",
+          "type": "integer"
+        },
+        "network": {
+          "default": "bridge",
+          "enum": [
+            "none",
+            "bridge",
+            "host"
+          ],
+          "title": "Network",
+          "type": "string"
+        },
+        "max_image_bytes": {
+          "default": 20000000,
+          "exclusiveMinimum": 0,
+          "title": "Max Image Bytes",
+          "type": "integer"
+        }
+      },
+      "title": "Runtime",
+      "type": "object"
+    },
+    "Sampling": {
+      "additionalProperties": false,
+      "properties": {
+        "max_rollouts": {
+          "default": 6,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Rollouts",
+          "type": "integer"
+        },
+        "qualifying_required": {
+          "default": 2,
+          "minimum": 1,
+          "title": "Qualifying Required",
+          "type": "integer"
+        },
+        "dimension_floor": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Dimension Floor",
+          "type": "number"
+        },
+        "mean_floor": {
+          "default": 0.6,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Mean Floor",
+          "type": "number"
+        },
+        "geometry_offsets": {
+          "default": [
+            0,
+            0.006,
+            0.022,
+            0.052,
+            0.06
+          ],
+          "items": {
+            "type": "number"
+          },
+          "title": "Geometry Offsets",
+          "type": "array"
+        },
+        "clip_visual": {
+          "default": true,
+          "title": "Clip Visual",
+          "type": "boolean"
+        }
+      },
+      "title": "Sampling",
+      "type": "object"
+    },
+    "Synthesis": {
+      "additionalProperties": false,
+      "properties": {
+        "image_candidates": {
+          "default": 3,
+          "minimum": 1,
+          "title": "Image Candidates",
+          "type": "integer"
+        },
+        "audit_revisions": {
+          "default": 2,
+          "minimum": 0,
+          "title": "Audit Revisions",
+          "type": "integer"
+        },
+        "image_size": {
+          "default": "1536x1024",
+          "title": "Image Size",
+          "type": "string"
+        },
+        "image_quality": {
+          "default": "max",
+          "title": "Image Quality",
+          "type": "string"
+        },
+        "fewshot_count": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Fewshot Count",
+          "type": "integer"
+        },
+        "blender_static_only": {
+          "default": true,
+          "title": "Blender Static Only",
+          "type": "boolean"
+        }
+      },
+      "title": "Synthesis",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "assets": {
+      "default": "assets",
+      "title": "Assets",
+      "type": "string"
+    },
+    "models": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Model"
+      },
+      "title": "Models",
+      "type": "object"
+    },
+    "sampling": {
+      "$ref": "#/$defs/Sampling"
+    },
+    "synthesis": {
+      "$ref": "#/$defs/Synthesis"
+    },
+    "runtime": {
+      "$ref": "#/$defs/Runtime"
+    },
+    "execution": {
+      "$ref": "#/$defs/Execution"
+    },
+    "policy_label": {
+      "default": "paper-defaults",
+      "title": "Policy Label",
+      "type": "string"
+    }
+  },
+  "required": [
+    "models"
+  ],
+  "title": "Config",
+  "type": "object"
+}

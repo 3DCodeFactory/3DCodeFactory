@@ -1,0 +1,282 @@
+[
+  {
+    "id": "D01L01",
+    "domain": "Everyday Items",
+    "label": "Furniture"
+  },
+  {
+    "id": "D01L02",
+    "domain": "Everyday Items",
+    "label": "Homeware"
+  },
+  {
+    "id": "D01L03",
+    "domain": "Everyday Items",
+    "label": "Kitchenware"
+  },
+  {
+    "id": "D01L04",
+    "domain": "Everyday Items",
+    "label": "Cleaning Supplies"
+  },
+  {
+    "id": "D01L05",
+    "domain": "Everyday Items",
+    "label": "Personal Care"
+  },
+  {
+    "id": "D01L06",
+    "domain": "Everyday Items",
+    "label": "Office Supplies"
+  },
+  {
+    "id": "D01L07",
+    "domain": "Everyday Items",
+    "label": "Clothing"
+  },
+  {
+    "id": "D01L08",
+    "domain": "Everyday Items",
+    "label": "Accessories"
+  },
+  {
+    "id": "D02L01",
+    "domain": "Architecture",
+    "label": "Residential"
+  },
+  {
+    "id": "D02L02",
+    "domain": "Architecture",
+    "label": "Commercial"
+  },
+  {
+    "id": "D02L03",
+    "domain": "Architecture",
+    "label": "Public"
+  },
+  {
+    "id": "D02L04",
+    "domain": "Architecture",
+    "label": "Industrial"
+  },
+  {
+    "id": "D02L05",
+    "domain": "Architecture",
+    "label": "Agricultural"
+  },
+  {
+    "id": "D02L06",
+    "domain": "Architecture",
+    "label": "Infrastructure"
+  },
+  {
+    "id": "D02L07",
+    "domain": "Architecture",
+    "label": "Components"
+  },
+  {
+    "id": "D03L01",
+    "domain": "Nature",
+    "label": "Animals"
+  },
+  {
+    "id": "D03L02",
+    "domain": "Nature",
+    "label": "Plants"
+  },
+  {
+    "id": "D03L03",
+    "domain": "Nature",
+    "label": "Rocks"
+  },
+  {
+    "id": "D03L04",
+    "domain": "Nature",
+    "label": "Fossils"
+  },
+  {
+    "id": "D03L05",
+    "domain": "Nature",
+    "label": "Celestial Bodies"
+  },
+  {
+    "id": "D04L01",
+    "domain": "Equipment",
+    "label": "Appliances"
+  },
+  {
+    "id": "D04L02",
+    "domain": "Equipment",
+    "label": "Electronics"
+  },
+  {
+    "id": "D04L03",
+    "domain": "Equipment",
+    "label": "Tools"
+  },
+  {
+    "id": "D04L04",
+    "domain": "Equipment",
+    "label": "Machinery"
+  },
+  {
+    "id": "D04L05",
+    "domain": "Equipment",
+    "label": "Medical"
+  },
+  {
+    "id": "D04L06",
+    "domain": "Equipment",
+    "label": "Scientific"
+  },
+  {
+    "id": "D04L07",
+    "domain": "Equipment",
+    "label": "Weapons"
+  },
+  {
+    "id": "D04L08",
+    "domain": "Equipment",
+    "label": "Protective Gear"
+  },
+  {
+    "id": "D05L01",
+    "domain": "Indoor Scenes",
+    "label": "Residential"
+  },
+  {
+    "id": "D05L02",
+    "domain": "Indoor Scenes",
+    "label": "Offices"
+  },
+  {
+    "id": "D05L03",
+    "domain": "Indoor Scenes",
+    "label": "Learning"
+  },
+  {
+    "id": "D05L04",
+    "domain": "Indoor Scenes",
+    "label": "Retail"
+  },
+  {
+    "id": "D05L05",
+    "domain": "Indoor Scenes",
+    "label": "Service"
+  },
+  {
+    "id": "D05L06",
+    "domain": "Indoor Scenes",
+    "label": "Industrial"
+  },
+  {
+    "id": "D05L07",
+    "domain": "Indoor Scenes",
+    "label": "Storage"
+  },
+  {
+    "id": "D05L08",
+    "domain": "Indoor Scenes",
+    "label": "Cultural"
+  },
+  {
+    "id": "D05L09",
+    "domain": "Indoor Scenes",
+    "label": "Leisure"
+  },
+  {
+    "id": "D06L01",
+    "domain": "Outdoor Scenes",
+    "label": "Urban"
+  },
+  {
+    "id": "D06L02",
+    "domain": "Outdoor Scenes",
+    "label": "Rural"
+  },
+  {
+    "id": "D06L03",
+    "domain": "Outdoor Scenes",
+    "label": "Natural"
+  },
+  {
+    "id": "D06L04",
+    "domain": "Outdoor Scenes",
+    "label": "Space"
+  },
+  {
+    "id": "D07L01",
+    "domain": "Recreation",
+    "label": "Toys"
+  },
+  {
+    "id": "D07L02",
+    "domain": "Recreation",
+    "label": "Games"
+  },
+  {
+    "id": "D07L03",
+    "domain": "Recreation",
+    "label": "Instruments"
+  },
+  {
+    "id": "D07L04",
+    "domain": "Recreation",
+    "label": "Sports Gear"
+  },
+  {
+    "id": "D07L05",
+    "domain": "Recreation",
+    "label": "Art"
+  },
+  {
+    "id": "D08L01",
+    "domain": "Vehicles",
+    "label": "Road"
+  },
+  {
+    "id": "D08L02",
+    "domain": "Vehicles",
+    "label": "Rail"
+  },
+  {
+    "id": "D08L03",
+    "domain": "Vehicles",
+    "label": "Ships"
+  },
+  {
+    "id": "D08L04",
+    "domain": "Vehicles",
+    "label": "Aerospace"
+  },
+  {
+    "id": "D09L01",
+    "domain": "Characters",
+    "label": "Humans"
+  },
+  {
+    "id": "D09L02",
+    "domain": "Characters",
+    "label": "Robots"
+  },
+  {
+    "id": "D09L03",
+    "domain": "Characters",
+    "label": "Fantasy Characters"
+  },
+  {
+    "id": "D10L01",
+    "domain": "Food",
+    "label": "Ingredients"
+  },
+  {
+    "id": "D10L02",
+    "domain": "Food",
+    "label": "Prepared Food"
+  },
+  {
+    "id": "D10L03",
+    "domain": "Food",
+    "label": "Drinks"
+  }
+]

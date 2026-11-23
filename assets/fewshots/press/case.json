@@ -1,0 +1,151 @@
+{
+  "id": "paper_press",
+  "backend": "blender",
+  "reference": "reference.jpg",
+  "requirements": {
+    "title": "Antique Tabletop Proof Press",
+    "context_C": {
+      "application_scenario": "For industrial heritage digitization and mechanical structure inspection, faithfully reconstruct the antique tabletop cast-iron roller proof press and its accompanying tiered ink tins in Blender based on reference image $I$ against a neutral studio backdrop, delivering an editable scene.blend, Python modeling scripts, local textures, README.md, and a Cycles render final.png ($1920 x  1080$).",
+      "target_environment": "blender",
+      "requirement_style": "professional",
+      "reference_mode": "faithful_reconstruction",
+      "deliverables": [
+        "scene.blend",
+        "source_scripts",
+        "README.md",
+        "final.png"
+      ]
+    },
+    "specification_S": {
+      "core_subjects_and_parts": "(i) Wooden Baseboard & Overall Layout: Mount the assembly on a weathered light-brown wooden workbench board ($1.18 x  0.60 x  0.044\\,m$ with dark metal edge banding and oil wear); position the cast-iron press across the left-center section ($66.5%$ of board length) and stack 10 cylindrical ink tins with black lids and red/blue/yellow/green wrap-around labels in a 4-tier stepped pyramid on the right; (ii) Cast-Iron Side Frames & Roller Gear Train: Construct two heavy pitted black cast-iron arched side frames ($0.33 x  0.028 x  0.40\\,m$) with circular lightening holes and bottom cutouts supporting the central impression cylinder (diameter $0.103\\,m$) and flat bed plate; bolt the front guard plate with hex bolts and an inset brass \"POCO\" nameplate, expose the meshing spur gear pair, short drive shaft, brass bushings, and crank handle on the right, extend the long black operating lever on the left, attach the curved front-bottom pull handle with a handwritten paper tag, and pass dual vertical threaded pressure screws with T-bar handles through the top crossbeam; (iii) Printed Booklet & True 3D Mesh Constraint: Place an open color-printed booklet with slightly curled corners between the press bed and ink tins; all gear teeth, threaded screws, hex bolts/nuts, nameplate, and 10 ink tins must be constructed as independent 3D meshes.",
+      "spatial_and_dimensional_params": "See the explicit dimensions in core_subjects_and_parts.\nSide frames, roller, gears, threaded screws, bolts, booklet, and all 10 ink tins exist as independent 3D meshes.\nBaseboard measures $1.18 x  0.60 x  0.044\\,m$, press feet rest at $z=0.045\\,m$, and 10 ink tins form a 4-tier ($4/3/2/1$) stepped stack.\nScene contains CAM_Hero_Overview, CAM_Detail_RollerAdjuster, and LGT_Raking_Metal highlighting the pitted cast-iron relief.\nscene.blend opens offline with all assets intact and reproduces final.png under Cycles.",
+      "geometry_instantiation_constraint": "True editable 3D mesh geometry; no flat substitutes.",
+      "scope_exclusions": [],
+      "design_assumptions": [],
+      "source_conflicts": []
+    },
+    "functions_F": [],
+    "task_prompt": "For industrial heritage digitization and mechanical structure inspection, faithfully reconstruct the antique tabletop cast-iron roller proof press and its accompanying tiered ink tins in Blender based on reference image $I$ against a neutral studio backdrop, delivering an editable scene.blend, Python modeling scripts, local textures, README.md, and a Cycles render final.png ($1920 x  1080$).\n\n(i) Wooden Baseboard & Overall Layout: Mount the assembly on a weathered light-brown wooden workbench board ($1.18 x  0.60 x  0.044\\,m$ with dark metal edge banding and oil wear); position the cast-iron press across the left-center section ($66.5%$ of board length) and stack 10 cylindrical ink tins with black lids and red/blue/yellow/green wrap-around labels in a 4-tier stepped pyramid on the right; (ii) Cast-Iron Side Frames & Roller Gear Train: Construct two heavy pitted black cast-iron arched side frames ($0.33 x  0.028 x  0.40\\,m$) with circular lightening holes and bottom cutouts supporting the central impression cylinder (diameter $0.103\\,m$) and flat bed plate; bolt the front guard plate with hex bolts and an inset brass \"POCO\" nameplate, expose the meshing spur gear pair, short drive shaft, brass bushings, and crank handle on the right, extend the long black operating lever on the left, attach the curved front-bottom pull handle with a handwritten paper tag, and pass dual vertical threaded pressure screws with T-bar handles through the top crossbeam; (iii) Printed Booklet & True 3D Mesh Constraint: Place an open color-printed booklet with slightly curled corners between the press bed and ink tins; all gear teeth, threaded screws, hex bolts/nuts, nameplate, and 10 ink tins must be constructed as independent 3D meshes.\n\nStatic precision modeling task ($F = empty$), configured with default hero camera CAM_Hero_Overview, macro inspection camera CAM_Detail_RollerAdjuster, and toggleable raking metal inspection light LGT_Raking_Metal.\n\nExplicit engineering constraints (transcribed from the paper specification rubric):\nSide frames, roller, gears, threaded screws, bolts, booklet, and all 10 ink tins exist as independent 3D meshes.\nBaseboard measures $1.18 x  0.60 x  0.044\\,m$, press feet rest at $z=0.045\\,m$, and 10 ink tins form a 4-tier ($4/3/2/1$) stepped stack.\nScene contains CAM_Hero_Overview, CAM_Detail_RollerAdjuster, and LGT_Raking_Metal highlighting the pitted cast-iron relief.\nscene.blend opens offline with all assets intact and reproduces final.png under Cycles."
+  },
+  "rubrics": {
+    "visual_rubrics_R_vis": [
+      {
+        "id": "V01",
+        "criterion": "Wooden Baseboard Left-Center Press & Right 4-Tier Ink Tin Layout",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Press body or ink tin stack missing or inverted;",
+          "0.5": "Main elements present but press-to-tin proportions distorted or baseboard lacks metal edge banding;",
+          "1": "Cast-iron press sits firmly on the left-center wooden board alongside 10 ink tins stacked in a 4-tier stepped arrangement matching the three-quarter view of $I$."
+        }
+      },
+      {
+        "id": "V02",
+        "criterion": "Twin Arched Cutout Cast-Iron Side Frames, Hex Bolts & Brass Nameplate",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Side frames reduced to solid blocks without front guard details;",
+          "0.5": "Arched frames present but missing circular lightening holes, hex bolt array, or brass plaque;",
+          "1": "Twin arched cast-iron frames accurately feature circular holes and bottom cutouts, hex bolts, end nuts, and the inset brass \"POCO\" plaque."
+        }
+      },
+      {
+        "id": "V03",
+        "criterion": "Exposed Meshing Spur Gears, Brass Bushings & Three Operating Levers",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Side gear train or operating levers missing;",
+          "0.5": "Plain cylinders used without gear teeth, or left lever / front curved handle omitted;",
+          "1": "Roller shaft gear, side pinion gear, brass bushings, right crank handle, left long lever, and front-bottom curved pull handle are complete and properly engaged."
+        }
+      },
+      {
+        "id": "V04",
+        "criterion": "Lightening-Hole Top Crossbeam & Dual Threaded T-Bar Pressure Screws",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Top pressure adjustment mechanism missing;",
+          "0.5": "Single smooth rod only, or missing rear secondary T-handle and crossbeam holes;",
+          "1": "Top crossbeam lightening holes, exposed vertical screw threads, washers, and primary/secondary T-bar handles with dark grips are fully reconstructed."
+        }
+      },
+      {
+        "id": "V05",
+        "criterion": "Bed Printed Booklet, Front Handwritten Tag & 10 Color-Labeled Ink Tins",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Booklet missing or ink tins unlabelled;",
+          "0.5": "Booklet or tins present but missing curled page thickness, front white tag, or multi-color labels;",
+          "1": "Flat bed holds the open color booklet with curled pages, front beam carries the white paper tag, and 10 black-lidded tins display distinct red/blue/yellow/green labels."
+        }
+      },
+      {
+        "id": "V06",
+        "criterion": "Pitted Cast Iron, Brushed Steel, Brass & Weathered Wood PBR Materials",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Uniform plastic-like shading without metal/wood differentiation;",
+          "0.5": "Basic colors assigned but cast iron lacks pitted bump relief and oil sheen;",
+          "1": "Rich material contrast across pitted black cast iron, machined steel roller/screws, brass nameplate/bushings, wood grain, and glossy tin labels."
+        }
+      }
+    ],
+    "specification_rubrics_R_spec": [
+      {
+        "id": "S01",
+        "criterion": "Component-Level Independent 3D Mesh Geometry",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Gears, bolts, or ink tins merged into a single mesh or painted as textures;",
+          "0.5": "Main assemblies separated but bolts, gear teeth, or tin lids remain merged;",
+          "1": "Side frames, roller, gears, threaded screws, bolts, booklet, and all 10 ink tins exist as independent 3D meshes."
+        },
+        "verification_method": "scene_inspection"
+      },
+      {
+        "id": "S02",
+        "criterion": "Baseboard, Press Body & 4-Tier Ink Tin Bounding-Box Constraints",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Severe interpenetration or floating parts;",
+          "0.5": "Press grounded on board but ink tin tier count mismatches;",
+          "1": "Baseboard measures $1.18 x  0.60 x  0.044\\,m$, press feet rest at $z=0.045\\,m$, and 10 ink tins form a 4-tier ($4/3/2/1$) stepped stack."
+        },
+        "verification_method": "scene_inspection"
+      },
+      {
+        "id": "S03",
+        "criterion": "Preset Macro Inspection Camera & Raking Light Setup",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "Preset cameras or lights missing;",
+          "0.5": "Cameras present but misframed;",
+          "1": "Scene contains CAM_Hero_Overview, CAM_Detail_RollerAdjuster, and LGT_Raking_Metal highlighting the pitted cast-iron relief."
+        },
+        "verification_method": "scene_inspection"
+      },
+      {
+        "id": "S04",
+        "criterion": "Native Blender Project Reproducibility & Offline Delivery",
+        "score_mode": "tiered_0_05_1",
+        "scoring_anchors": {
+          "0": "scene.blend corrupted or fails to render;",
+          "0.5": "Opens but missing scripts or textures;",
+          "1": "scene.blend opens offline with all assets intact and reproduces final.png under Cycles."
+        },
+        "verification_method": "scene_inspection"
+      }
+    ],
+    "functional_rubrics_R_func": []
+  },
+  "difficulty": {
+    "geometry_complexity": {
+      "score": 4,
+      "reason": "Multi-part cast-iron mechanical assembly with meshing spur gears, threaded screws, and stepped ink tins."
+    }
+  },
+  "provenance": {
+    "source": "Paper appendix",
+    "image_sha256": "89fe0dbced311ecadbe411dcf835738d9ec831496e53b8e2c66efe5433b74536"
+  }
+}

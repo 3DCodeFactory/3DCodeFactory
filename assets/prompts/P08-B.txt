@@ -1,0 +1,8 @@
+Save all final deliverables and required local assets for this task.
+
+  
+- Fully Offline Web Execution: The final artifact must run completely offline without relying on CDNs, remote fonts, remote textures, remote models, or online APIs. Primary 3D geometries and scene structures must be constructed via Three.js / JavaScript using local materials, textures, and pre-installed libraries.
+  
+- Progressive Construction & Accessible Interactive Controls: Establish a working index.html early and iteratively refine 3D geometry, materials, lighting, and layout. All required interactive controls must be clearly visible, accessible, and labeled in the web viewer, producing genuine observable 3D state transitions when triggered.
+  
+- Headless Browser Execution & Visual Self-Inspection: Launch a local HTTP server, open the page via Playwright and headless Chromium to check console/page errors and asset loading, trigger each interactive function, and capture multi-angle screenshots for visual self-inspection before saving the final deliverables (index.html, JavaScript sources, local assets, README.md, and final.png).

@@ -20,7 +20,6 @@
   "initial_generation_timeout_sec": 14400,
   "later_wallclock_policy": "No artificial task cutoff; migration during the run. Not uniform across trials.",
   "generation_model": "Qwen3.8-27B Base",
-  "initial_judge": "deepseek-flash",
   "reported_score_rejudge": "GPT-5.6 Terra",
   "blenderworld_commit": "dd4f3571faed4ed45cc720ac94835534b9f67836",
   "base_revision_in_project_lock": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",

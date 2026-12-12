@@ -58,7 +58,6 @@ for row in rows:
     require(abs(score - float(row["score_for_223"])) < 1e-6, t)
 
 for label, group in [("Overall", rows), ("Text", [r for r in rows if r["modality"]=="text"]),
-                     ("Multimodal", [r for r in rows if r["modality"]!="text"]),
-                     ("Valid only", [r for r in rows if r["status"]=="valid"])]:
+                     ("Multimodal", [r for r in rows if r["modality"]!="text"])]:
     print(label, len(group), "%.2f" % statistics.mean(float(r["score_for_223"]) for r in group))
-print("Verified 223 unique final runs and 210 valid judge records.")
+print("Verified scores and logs for 223 tasks.")

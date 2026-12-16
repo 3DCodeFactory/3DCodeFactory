@@ -41,13 +41,26 @@ def build_mcp_config(cfg):
     }
 
 
-def runtime_instruction_suffix(cfg, backend):
-    if backend == "blender":
+def runtime_instruction_suffix(cfg, backend, stage):
+    if cfg.runtime.uses_blender_mcp(stage, backend):
         return (
-            "\n\nPreinstalled Blender runtime: Blender 4.2.10 LTS and Blender-MCP are installed. "
-            "Use the `mcp__blender` tools and Python (`bpy`) scripts to construct geometry, "
-            "inspect the scene hierarchy, and render views."
+            "\n\nInspect the submitted /artifact/scene.blend using the `mcp__blender` tools. "
+            "Query scene objects and render views without modifying the submission. "
+            "Save evidence under /output."
         )
+    if backend == "blender":
+        if stage != "sample":
+            return "\n\nUse Blender Python (`bpy`) to inspect /artifact/scene.blend and render evidence under /output."
+        instructions = (
+            "\n\nBuild the scene with Blender 4.2.10 LTS and Python (`bpy`). "
+            "Save a reproducible script, reopen the saved scene.blend, and check its rendered preview."
+        )
+        if cfg.runtime.scaffold == "claude-code":
+            instructions += (
+                " Write and edit scripts with Write and Edit, run them with Bash "
+                "(`blender -b -P build.py`), and inspect rendered images with Read."
+            )
+        return instructions
     return (
         f"\n\nPreinstalled rendering tools: read {cfg.runtime.threejs_tools_doc}. "
         "Three.js r180, Node.js v22.17.0, Playwright 1.64.1, and headless Chromium are installed; "
@@ -98,39 +111,53 @@ def _run_claude_code(cfg, model, name, stage, backend, task, directory, prompt):
         "LLM_MAX_OUTPUT_TOKENS": str(model.max_tokens),
         "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
     }
+    solver = cfg.runtime.solver_settings(stage, backend)
+    if solver:
+        env_map["CLAUDE_CODE_MAX_OUTPUT_TOKENS"] = str(model.max_tokens)
     env_flags = []
     for k in env_map:
         env_flags.extend(["-e", k])
     system_prompt = (
         prompt
-        + runtime_instruction_suffix(cfg, backend)
+        + runtime_instruction_suffix(cfg, backend, stage)
         + "\nRead /task/input.json. Deliver all files under /output. "
         "True 3D geometry and self-contained offline deliverables are mandatory. "
         "Return ONLY the required JSON when finished."
     )
-    allowed_tools = ["Read", "Write", "Edit", "Bash"]
-    mcp_flags = []
+    max_turns = solver.max_turns if solver else cfg.runtime.agent_max_turns
+    timeout = solver.timeout_seconds if solver else cfg.runtime.timeout_seconds
+    flags = []
     if backend == "blender":
-        allowed_tools.append("mcp__blender")
-        mcp_flags = ["--strict-mcp-config", "--mcp-config", "/task/mcp.json"]
+        # Ignore any MCP servers inherited from the container image.
+        flags.append("--strict-mcp-config")
+    if solver:
+        flags += ["--effort", solver.effort, "--permission-mode", solver.permission_mode]
+    else:
+        flags.append("--bare")
+    if not solver or solver.permission_mode == "default":
+        allowed = ["Read", "Write", "Edit", "Bash"]
+        if cfg.runtime.uses_blender_mcp(stage, backend):
+            flags += ["--mcp-config", "/task/mcp.json"]
+            allowed.append("mcp__blender")
+        flags += ["--allowedTools", *allowed]
+    if max_turns is not None:
+        flags += ["--max-turns", str(max_turns)]
     add_dirs = ["/output", "/task"]
     if stage in {"collect", "verify"}:
         add_dirs.append("/artifact")
     cmd = [
         "docker", "exec", *env_flags, name,
-        "claude", "--bare",
+        "claude",
         "-p", json.dumps(task, ensure_ascii=False),
         "--model", model.model,
-        *mcp_flags,
-        "--allowedTools", *allowed_tools,
+        *flags,
         "--add-dir", *add_dirs,
-        "--max-turns", str(cfg.runtime.agent_max_turns),
         "--output-format", "stream-json", "--verbose",
         "--append-system-prompt", system_prompt,
     ]
     completed = subprocess.run(
         cmd, env={**os.environ, **env_map}, capture_output=True, text=True,
-        timeout=cfg.runtime.timeout_seconds, check=False,
+        timeout=timeout, check=False,
     )
     stream_path = directory / "claude-code.jsonl"
     stream_path.write_text(completed.stdout or "")
@@ -141,10 +168,10 @@ def _run_claude_code(cfg, model, name, stage, backend, task, directory, prompt):
     return parse_json(result_text) if result_text else {"complete": True}, terminal
 
 
-def _run_openai_tools(cfg, provider, role, model, name, backend, task, directory, prompt):
+def _run_openai_tools(cfg, provider, role, model, name, stage, backend, task, directory, prompt):
     system_content = (
         prompt
-        + runtime_instruction_suffix(cfg, backend)
+        + runtime_instruction_suffix(cfg, backend, stage)
         + "\nUse exec and view_image tools. Read /task/input.json. "
         "Return ONLY the required JSON when finished. Deliver all files under /output. "
         "True 3D geometry and offline deliverables are mandatory."
@@ -246,7 +273,8 @@ def run(cfg, provider, stage, payload, directory, prompt):
     artifact = task.pop("artifact", None)
     before = checked_files(artifact) if artifact else None
     save(taskroot / "input.json", task)
-    if backend == "blender":
+    mcp_enabled = cfg.runtime.uses_blender_mcp(stage, backend)
+    if mcp_enabled:
         save(taskroot / "mcp.json", build_mcp_config(cfg))
     name = "code3d-" + uuid.uuid4().hex
     argv = [
@@ -265,7 +293,7 @@ def run(cfg, provider, stage, payload, directory, prompt):
             result, terminal = _run_claude_code(cfg, model, name, stage, backend, task, directory, prompt)
             harness_label = f"claude-code-{cfg.runtime.claude_code_version}"
         else:
-            result, terminal = _run_openai_tools(cfg, provider, role, model, name, backend, task, directory, prompt)
+            result, terminal = _run_openai_tools(cfg, provider, role, model, name, stage, backend, task, directory, prompt)
             harness_label = "portable-openai-tools-docker"
     finally:
         subprocess.run(["docker", "rm", "--force", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
@@ -284,7 +312,7 @@ def run(cfg, provider, stage, payload, directory, prompt):
             "claude_code_version": cfg.runtime.claude_code_version if cfg.runtime.scaffold == "claude-code" else None,
             "compact_window_tokens": cfg.runtime.compact_window,
             "context_window_tokens": cfg.runtime.context_window,
-            "mcp_enabled": backend == "blender",
+            "mcp_enabled": mcp_enabled,
             "model": model.model,
             "network": cfg.runtime.network,
         }

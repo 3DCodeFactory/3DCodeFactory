@@ -57,14 +57,26 @@ scaffold = "claude-code"
 claude_code_version = "2.1.251"
 context_window = 1000000
 compact_window = 393216
+# Only the Blender judge (collect and verify) connects to this server.
 blender_mcp_command = "/usr/local/bin/bw-blender-mcp"
 threejs_tools_doc = "/opt/code3d/TOOLS.md"
+# General limits for stages outside the Blender solver profile.
 timeout_seconds = 7200
 agent_max_turns = 100
 tool_timeout_seconds = 300
 tool_output_chars = 40000
 max_image_bytes = 20000000
 network = "bridge"
+
+# Blender sampling uses the built-in Claude Code tools and bpy.
+# Use this permission mode only inside an isolated, disposable container.
+[runtime.blender_solver]
+effort = "max"
+permission_mode = "bypassPermissions"
+# The original solver had no explicit turn or wall-clock limit.
+# Uncomment either setting to bound a pilot run.
+# max_turns = 100
+# timeout_seconds = 7200
 
 [runtime.commands]
 

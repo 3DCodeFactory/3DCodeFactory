@@ -68,11 +68,17 @@ uv sync --locked --group dev
 uv run pytest -q
 
 cp configs/paper.toml configs/local.toml
-# Configure OpenAI-compatible endpoints in configs/local.toml and export API keys:
+# Configure endpoints and runtime adapters in configs/local.toml and export API keys:
 # SYNTHESIS_API_KEY, IMAGE_API_KEY, SOLVER_API_KEY, JUDGE_API_KEY
 uv run code3d validate --config configs/local.toml --seeds examples/seeds.jsonl
 uv run code3d run --config configs/local.toml --seeds examples/seeds.jsonl --output runs/pilot
 ```
+
+### Reproducing Blender rollouts
+
+The solver uses Claude Code's built-in tools to write and run Blender Python (`bpy`) scripts and inspect renders. Only the judge connects to Blender MCP during evidence collection and verification. This explains why the released SFT trajectories contain no Blender MCP calls.
+
+The [paper profile](configs/paper.toml) sets no overall turn or time limit for the Blender solver. For a bounded pilot, set `max_turns` and `timeout_seconds` under `[runtime.blender_solver]`. See the [adapter guide](docs/adapters.md) for the stage settings and sandbox requirements.
 
 ## Repository Structure
 

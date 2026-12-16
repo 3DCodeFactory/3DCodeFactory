@@ -92,8 +92,9 @@ def test_runtime_network_and_claude_code_scaffold_settings():
         cfg.runtime.compact_window = cfg.runtime.context_window + 1
     mcp = build_mcp_config(cfg)
     assert mcp["mcpServers"]["blender"]["command"] == "/usr/local/bin/bw-blender-mcp"
-    assert "mcp__blender" in runtime_instruction_suffix(cfg, "blender")
-    assert "Playwright" in runtime_instruction_suffix(cfg, "threejs")
+    assert "bpy" in runtime_instruction_suffix(cfg, "blender", "sample")
+    assert "mcp__blender" in runtime_instruction_suffix(cfg, "blender", "verify")
+    assert "Playwright" in runtime_instruction_suffix(cfg, "threejs", "sample")
     events, terminal, text = parse_claude_stream([
         '{"type":"assistant","message":{"role":"assistant","content":"working"}}',
         '{"type":"result","subtype":"success","is_error":false,"session_id":"s1","num_turns":4,"result":"{\\"complete\\":true}"}',

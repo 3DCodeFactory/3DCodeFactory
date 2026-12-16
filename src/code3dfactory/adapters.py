@@ -11,13 +11,15 @@ def external(cfg, stage, payload, directory):
         raise ValueError(f"Configure runtime.commands.{stage} (argv array, no shell)")
     job = directory / "job.json"
     result = directory / "adapter-result.json"
+    solver = cfg.runtime.solver_settings(stage, payload.get("backend"))
+    timeout = solver.timeout_seconds if solver else cfg.runtime.timeout_seconds
     save(job, {"schema_version": 1, "stage": stage, "input": payload,
                "settings": {"models": {k: v.model_dump() for k, v in cfg.models.items()}, "runtime": cfg.runtime.model_dump()},
                "output_dir": str(directory), "result_file": str(result)})
     
     with (directory / "adapter.log").open("wb") as log:
         completed = subprocess.run([*argv, "--job", str(job)], stdout=log, stderr=log,
-                                   timeout=cfg.runtime.timeout_seconds, check=False)
+                                   timeout=timeout, check=False)
     if completed.returncode:
         raise RuntimeError(f"{stage} adapter exited {completed.returncode}; reconcile existing operation")
     return read(result)

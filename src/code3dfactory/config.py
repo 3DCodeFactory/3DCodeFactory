@@ -68,12 +68,21 @@ class Synthesis(Strict):
     blender_static_only: bool = True
 
 
+class BlenderSolver(Strict):
+    """Claude Code settings for Blender sampling in an isolated runtime."""
+    effort: Literal["low", "medium", "high", "max"] = "max"
+    permission_mode: Literal["default", "bypassPermissions"] = "default"
+    max_turns: int | None = Field(default=None, ge=1)
+    timeout_seconds: float | None = Field(default=None, gt=0)
+
+
 class Runtime(Strict):
     backend: Literal["command", "docker"] = "command"
     scaffold: Literal["claude-code", "openai-tools"] = "claude-code"
     claude_code_version: str = "2.1.251"
     context_window: int = Field(default=1000000, ge=32768)
     compact_window: int = Field(default=393216, ge=16384)
+    blender_solver: BlenderSolver | None = None
     blender_mcp_command: str = "/usr/local/bin/bw-blender-mcp"
     threejs_tools_doc: str = "/opt/code3d/TOOLS.md"
     commands: dict[str, list[str]] = Field(default_factory=dict)
@@ -84,6 +93,14 @@ class Runtime(Strict):
     tool_output_chars: int = Field(default=40000, ge=1000)
     network: Literal["none", "bridge", "host"] = "bridge"
     max_image_bytes: int = Field(default=20000000, gt=0)
+
+    def solver_settings(self, stage, backend):
+        if self.scaffold == "claude-code" and backend == "blender" and stage == "sample":
+            return self.blender_solver
+        return None
+
+    def uses_blender_mcp(self, stage, backend):
+        return self.scaffold == "claude-code" and backend == "blender" and stage in {"collect", "verify"}
 
     @model_validator(mode="after")
     def valid_windows(self):

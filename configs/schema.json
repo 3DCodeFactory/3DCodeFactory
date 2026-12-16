@@ -1,5 +1,59 @@
 {
   "$defs": {
+    "BlenderSolver": {
+      "additionalProperties": false,
+      "description": "Claude Code settings for Blender sampling in an isolated runtime.",
+      "properties": {
+        "effort": {
+          "default": "max",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "title": "Effort",
+          "type": "string"
+        },
+        "permission_mode": {
+          "default": "default",
+          "enum": [
+            "default",
+            "bypassPermissions"
+          ],
+          "title": "Permission Mode",
+          "type": "string"
+        },
+        "max_turns": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Turns"
+        },
+        "timeout_seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Seconds"
+        }
+      },
+      "title": "BlenderSolver",
+      "type": "object"
+    },
     "Execution": {
       "additionalProperties": false,
       "properties": {
@@ -138,6 +192,17 @@
           "minimum": 16384,
           "title": "Compact Window",
           "type": "integer"
+        },
+        "blender_solver": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BlenderSolver"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "blender_mcp_command": {
           "default": "/usr/local/bin/bw-blender-mcp",

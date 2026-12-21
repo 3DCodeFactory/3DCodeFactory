@@ -4,7 +4,7 @@ import shutil
 import subprocess
 import sys
 
-from agent import VERSION, WATCHDOGS
+from agent import VERSION, WATCHDOGS, check_version
 
 
 def cases(args):
@@ -24,15 +24,16 @@ def deliverables(key):
     return ["exports/final.blend"]
 
 
-def grader_copy(source, dest, effort):
+def grader_copy(source, dest, effort, version):
     """Apply runtime changes in an inspectable copy. Leave the checkout and rubric intact."""
+    check_version(version)
     if effort not in ("max", "xhigh"):
         raise ValueError("Expected max or xhigh for EVAL_JUDGE_EFFORT")
     target = dest / "blenderworld"
     shutil.copytree(source / "blenderworld", target, ignore=shutil.ignore_patterns("__pycache__"))
     # Keep the upstream version check and record the actual binary in runtime.json.
     edits = {
-        "runtime.py": [('"claude_code": "2.1.220"', f'"claude_code": "{VERSION}"'),
+        "runtime.py": [('"claude_code": "2.1.220"', f'"claude_code": "{version}"'),
                        ('timeout=30', 'timeout=None'), ('timeout=90', 'timeout=None')],
         "evaluation.py": [('timeout=60', 'timeout=None'), ('timeout=120', 'timeout=None')],
         "render_agent.py": [('timeout=5400', 'timeout=None'),
@@ -61,7 +62,8 @@ def score(args, meta, dest):
     for key in meta["tasks"]:
         pack_submission(args.out / key / "workspace/exports", key, zips / f"{key}.zip")
     runtime = dest / "runtime"
-    grader_copy(args.repo, runtime, os.getenv("EVAL_JUDGE_EFFORT", "max"))
+    # Scoring may run in a new shell on another machine.
+    grader_copy(args.repo, runtime, os.getenv("EVAL_JUDGE_EFFORT", "max"), meta["claude_code"])
     cmd = [sys.executable, "-m", "blenderworld", "evaluate", "--dataset", str(args.data),
            "--submissions", str(zips), "--output", str(dest / "results"),
            "--blender-bin", args.blender]

@@ -11,7 +11,17 @@ from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
-VERSION = "2.1.251"
+DEFAULT_VERSION = "2.1.251"
+SUPPORTED_VERSIONS = (DEFAULT_VERSION, "2.1.220")
+
+
+def check_version(version):
+    if version not in SUPPORTED_VERSIONS:
+        raise ValueError(f"EVAL_CC_VERSION must be one of {', '.join(SUPPORTED_VERSIONS)}")
+    return version
+
+
+VERSION = check_version(os.getenv("EVAL_CC_VERSION", DEFAULT_VERSION))
 SAMPLING = {"temperature": 1.0, "top_p": 0.95, "top_k": 20}
 COUNT_FIELDS = {"model", "messages", "system", "tools", "tool_choice", "thinking",
                 "output_config", "chat_template_kwargs"}

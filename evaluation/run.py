@@ -50,7 +50,8 @@ def worker_cmd(args, workspace):
     cmd = ["docker", "run", "--platform", "linux/amd64", "--rm", "-i", "--init", "--cap-drop=ALL",
            "--security-opt=no-new-privileges", "--user", f"{uid}:{gid}",
            "--workdir", "/workspace", "-e", "HOME=/tmp/agent-home",
-           "-e", "EVAL_ISOLATED_WORKER=1", "-e", "BW_BLENDER_LOG=/tmp/blender-mcp.log",
+           "-e", f"EVAL_CC_VERSION={VERSION}", "-e", "EVAL_ISOLATED_WORKER=1",
+           "-e", "BW_BLENDER_LOG=/tmp/blender-mcp.log",
            "-e", "BW_MCP_STARTUP_TIMEOUT=inf", "--add-host=host.docker.internal:host-gateway",
            "--mount", f"type=bind,source={workspace},target=/workspace",
            "--mount", f"type=bind,source={HERE / 'agent.py'},target=/worker.py,readonly"]

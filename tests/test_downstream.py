@@ -1,6 +1,7 @@
 """Small offline checks for the downstream runners."""
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -12,6 +13,7 @@ HERE = Path(__file__).resolve().parents[1] / "evaluation"
 sys.path.insert(0, str(HERE))
 import agent
 import blendergym_eval
+import blenderworld_eval
 import codebench_eval
 import run
 
@@ -76,13 +78,15 @@ def test_unrelated_api_error_never_resamples(monkeypatch):
     assert agent.Endpoint("http://localhost", "test").send({})[0] == 400
 
 
+@pytest.mark.parametrize("version", ["2.1.251", "2.1.220"])
 @pytest.mark.parametrize("mcp", [True, False])
-def test_client_flags_and_no_task_timeout(monkeypatch, tmp_path, mcp):
+def test_client_flags_and_no_task_timeout(monkeypatch, tmp_path, mcp, version):
+    monkeypatch.setattr(agent, "VERSION", version)
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("EVAL_MODEL", "test")
     monkeypatch.setenv("EVAL_BASE_URL", "http://localhost")
     monkeypatch.setattr(agent.shutil, "which", lambda _: "claude")
-    monkeypatch.setattr(subprocess, "check_output", lambda *a, **kw: "2.1.251 (Claude Code)")
+    monkeypatch.setattr(subprocess, "check_output", lambda *a, **kw: version + " (Claude Code)")
     monkeypatch.setattr(agent, "Endpoint", lambda *a: SimpleNamespace(
         context=393216, output=393216, model="test", effort="max"))
 
@@ -105,8 +109,50 @@ def test_worker_only_mounts_workspace_and_launcher(tmp_path, monkeypatch):
     cmd = run.worker_cmd(SimpleNamespace(image="test", benchmark="blendergym"), tmp_path)
     assert "TEST_VALUE_MUST_STAY_OUT_OF_ARGV" not in str(cmd)
     assert cmd.count("--mount") == 2
+    assert f"EVAL_CC_VERSION={agent.VERSION}" in cmd
     assert "--user" in cmd and "--rm" in cmd
     assert cmd[-1] == "blendergym"
+
+
+@pytest.mark.parametrize("requested,expected", [(None, "2.1.251"), ("2.1.220", "2.1.220")])
+def test_version_selected_before_build_and_run(tmp_path, requested, expected):
+    env = os.environ.copy()
+    env.pop("EVAL_CC_VERSION", None)
+    if requested:
+        env["EVAL_CC_VERSION"] = requested
+    script = """
+from pathlib import Path
+import build, run, sys
+from types import SimpleNamespace
+out = Path(sys.argv[1])
+recipe = build.recipe('3dcodebench', out, None, out)
+print(recipe)
+print(run.worker_cmd(SimpleNamespace(image='test', benchmark='3dcodebench'), out))
+"""
+    output = subprocess.check_output([sys.executable, "-c", script, str(tmp_path)],
+                                     env=env, cwd=HERE, text=True)
+    assert f"claude-code@{expected}" in output
+    assert f"EVAL_CC_VERSION={expected}" in output
+
+
+def test_reject_unpinned_version():
+    with pytest.raises(ValueError, match="EVAL_CC_VERSION"):
+        agent.check_version("latest")
+
+
+def test_blenderworld_grader_uses_recorded_version(tmp_path, monkeypatch):
+    from types import ModuleType
+    submissions = ModuleType("blenderworld.submissions")
+    submissions.pack_submission = lambda *args: None
+    monkeypatch.setitem(sys.modules, "blenderworld.submissions", submissions)
+    monkeypatch.setattr(subprocess, "run", lambda *args, **kwargs: None)
+    seen = []
+    monkeypatch.setattr(blenderworld_eval, "grader_copy",
+                        lambda src, dest, effort, version: seen.append(version))
+    args = SimpleNamespace(repo=tmp_path, data=tmp_path, blender="blender", grader_dry_run=True)
+    monkeypatch.setattr(blenderworld_eval, "VERSION", "2.1.251")
+    blenderworld_eval.score(args, {"tasks": [], "claude_code": "2.1.220"}, tmp_path)
+    assert seen == ["2.1.220"]
 
 
 def test_3dcodebench_prompt(tmp_path):

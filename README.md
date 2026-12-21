@@ -61,6 +61,8 @@
 
 ## Quickstart
 
+[Downstream evaluation scripts and 9B launch example](evaluation/README.md) for BlenderWorld, P3D-Bench, 3DCodeBench and BlenderGym.
+
 ```bash
 git clone https://github.com/3DCodeFactory/3DCodeFactory.git
 cd 3DCodeFactory
